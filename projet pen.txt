@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Fréquence Cardiaque</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* INTRO */
+#intro {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    z-index: 10;
+    animation: fadeOut 2s 2s forwards;
+}
+
+@keyframes fadeOut {
+    to {opacity:0; visibility:hidden;}
+}
+
+/* IPHONE 17 FRAME */
+.phone {
+    width: 390px;
+    height: 844px;
+    background: #f8fafc;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 25px 90px rgba(0,0,0,0.7);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* DYNAMIC ISLAND */
+.island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 135px;
+    height: 35px;
+    background: black;
+    border-radius: 20px;
+    z-index: 5;
+}
+
+/* HEADER */
+.header {
+    padding: 60px 20px 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 20px;
+    background: white;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.page {
+    display: none;
+    animation: slide 0.4s;
+}
+
+@keyframes slide {
+    from {transform: translateX(50px); opacity: 0;}
+    to {transform: translateX(0); opacity: 1;}
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+h2 {margin-top:0;}
+h3 {margin-top:15px;}
+p {margin-top:10px;}
+</style>
+</head>
+
+<body>
+
+<div id="intro">Problématique : Quels facteurs influencent la fréquence cardiaque ?</div>
+
+<div class="phone">
+    <div class="island"></div>
+    <div class="header">❤️ Fréquence Cardiaque</div>
+
+    <div class="content">
+        <!-- HOME -->
+        <div id="home">
+            <div class="card" onclick="openPage('h1')">💪 Hypothèse 1 : Activité Physique</div>
+            <div class="card" onclick="openPage('h2')">🌡️ Hypothèse 2 : Température</div>
+            <div class="card" onclick="openPage('h3')">🎂 Hypothèse 3 : Âge</div>
+            <div class="card" onclick="openPage('report')">🧠 Compte Rendu</div>
+        </div>
+
+        <!-- H1 -->
+        <div id="h1" class="page">
+            <h2>Hypothèse 1 : Est-ce que l’activité physique influe sur la fréquence cardiaque ?</h2>
+            <canvas id="c1"></canvas>
+            <h3>Explication de l’expérience :</h3>
+            <p>L’objectif est de savoir si l’activité physique a une influence sur la fréquence cardiaque .  Tout d’abord nous avons mesuré la fréquence cardiaque au repos  d’un élève  et nous avons obtenu une fc ( fréquence cardiaque)  de 86 bpm. Ensuite l’élève a fait 15 pompes et il avait eu une fréquence cardiaque de 106 bpm après cet effort. Enfin nous avons fais sprinter cet élève sur une distance de 150 m .  Nous avons directement mesuré sa fréquence cardiaque juste après sa course et sa fréquence était de 166 bpm  .</p>
+            <h3>Conclusion :</h3>
+            <p> Pour conclure nous pouvons affirmer que le sport a une influence sur la fréquence cardiaque. De plus, nous pouvons noter que plus l’intensité de l’effort physique augmente plus la fréquence cardiaque augmente.</p>
+            <h3>L'hypothèse est donc validée</h3>
+            <button onclick="goHome()">Retour</button>
+        </div>
+
+        <!-- H2 -->
+        <div id="h2" class="page">
+            <h2>Hypothèse 2 : Est-ce que la température influe sur la fréquence cardiaque ?</h2>
+            <canvas id="c2"></canvas>
+            <h3>Explication de l’expérience :</h3>
+            <p>L’objectif est de savoir si la température pouvait modifier la fréquence cardiaque. Pour répondre à cette question nous avons fais une expérience  . Nous avons dans un premier temps mesuré la fréquence cardiaque au repos d’un élève et nous avons obtenu une valeur de 89 bpm  .  Ensuite nous l’avons emmené dans la cour où il y a passé 10 min    Dans le froid . Nous avons mesuré sa fréquence cardiaque et nous avons obtenue une fréquence cardiaque de 77 bpm . Le température froide a donc modifié la fréquence cardiaque de cet individu car elle a diminué. Enfin nous avons placé cet élève près d’un chauffage pendant 5 min et nous avons obtenu une fréquence cardiaque de 112 bpm . Là encore, nous voyons que la température chaude a modifié la fréquence cardiaque en l’augmentant jusqu’à 112 bpm .  .</p>
+            <h3>Conclusion :</h3>
+            <p>Pour conclure nous pouvons affirmer que  la température à bien une influence sur la fréquence cardiaque.</p>
+             <h3>L'hypothèse est donc validée</h3>
+            <button onclick="goHome()">Retour</button>
+        </div>
+
+        <!-- H3 -->
+        <div id="h3" class="page">
+            <h2>Hypothèse 3 : Est-ce que l’âge influe sur la fréquence cardiaque ?</h2>
+            <canvas id="c3"></canvas>
+            <h3>Explication de l’expérience :</h3>
+            <p>L’objectif de cette expérience est de savoir si l’âge a une influence sur la fréquence cardiaque . Pour cela nous avons mesuré la fréquence cardiaque  repos d’un élève  âgé de 16 ans et nous avons obtenu une valeur de 86 bpm. Ensuite nous avons mesuré la fréquence cardiaque d’une femme âgé de plus de 55 ans au moins et nous avons obtenu une valeur de 92 bpm.</p>
+            <h3>Conclusion :</h3>
+            <p>Pour conclure avec ces donnés Nous voyons que la fréquence cardiaque varie selon l’âge d’un individu . On peut dire que plus un individu est âgé plus sa fréquence cardiaque augmente.   
+ 
+Cependant après avoir effectué des recherche nous nous sommes rendus compte que la fréquence cardiaque n’augmente pas selon l’âge . Elle va plutôt diminuer au cours du temps . D’après "CLEA" la fourchette moyenne de la fréquence cardiaque est de 98 à 140 bpm pour les enfants de 1 à 3 ans . Les standard adultes se situent entre 60 et 100 bpm. 
+
+Notre hypothèse est comme même valide mais c’est bien la fréquence cadiaque qui diminue en grandissant.</p>
+             <h3>L'hypothèse est donc validée</h3>
+            <button onclick="goHome()">Retour</button>
+        </div>
+
+        <!-- REPORT -->
+        <div id="report" class="page">
+            <h2>Compte Rendu</h2>
+            <p><b>La fréquence cardique : La fréquence cardiaque correspond au nombre de battements du cœur par minute, exprimé en battements par minute (bpm), et reflète l’activité du système cardiovasculaire.</b></p>
+            <p><b>Problématique : Quels facteurs influencent la fréquence cardiaque ?</b></p>
+            <p><b>Résumé des hypothèses :</b></p>
+            <ul>
+                <li>Hypothèse 1 : L’activité physique augmente le rythme cardiaque.</li>
+                <li>Hypothèse 2 : La température influence le rythme cardiaque.</li>
+                <li>Hypothèse 3 : L’âge peut modifier légèrement le rythme cardiaque.</li>
+            </ul>
+            <p><b>Conclusion générale :</b> La fréquence cardiaque varie selon l’activité, la température et l’âge. Mais il y'a d'autres facteurs qui peuvent influer sur la fréquence cardiaques comme : la caféïnes,les medicaments,etc.....</p>
+            <button onclick="goHome()">Retour</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function openPage(id){
+    document.getElementById("home").style.display="none";
+    document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+
+function goHome(){
+    document.getElementById("home").style.display="block";
+    document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+}
+
+/* GRAPHIQUES */
+new Chart(document.getElementById("c1"), {
+    type:"bar",
+    data:{
+        labels:["Repos","Pompes","Sprint"],
+        datasets:[{label:"BPM",data:[86,106,166]}]
+    },
+    options:{animation:{duration:1500}}
+});
+
+new Chart(document.getElementById("c2"), {
+    type:"line",
+    data:{
+        labels:["Froid","Ambiant","Chaud"],
+        datasets:[{label:"BPM",data:[77,89,112]}]
+    },
+    options:{animation:{duration:1500}}
+});
+
+new Chart(document.getElementById("c3"), {
+    type:"bar",
+    data:{
+        labels:["16 ans","56 ans"],
+        datasets:[{label:"BPM",data:[86,92]}]
+    },
+    options:{animation:{duration:1500}}
+});
+</script>
+
+</body>
+</html>
